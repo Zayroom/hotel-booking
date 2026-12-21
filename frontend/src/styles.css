@@ -15,9 +15,17 @@
 
 * { box-sizing: border-box; }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
-  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   background: linear-gradient(180deg, #f4faf6 0%, #e6f4ec 100%);
   color: var(--text);
   min-height: 100vh;
@@ -40,22 +48,26 @@ body {
 }
 
 .brand {
-  font-size: 20px;
+  font-family: 'Montserrat', 'Inter', sans-serif;
+  font-size: 21px;
   font-weight: 800;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.5px;
   display: flex;
   align-items: center;
   gap: 10px;
 }
+
 .brand-logo {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: 10px;
   background: rgba(255,255,255,0.18);
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  font-family: 'Montserrat', sans-serif;
   font-size: 18px;
+  font-weight: 800;
 }
 
 .navbar nav a {
@@ -63,6 +75,7 @@ body {
   text-decoration: none;
   margin-right: 14px;
   font-weight: 600;
+  font-size: 14px;
   padding: 7px 12px;
   border-radius: 10px;
   transition: background 0.2s;
@@ -80,8 +93,15 @@ body {
   padding: 0 20px;
 }
 
-h1, h2, h3 { color: var(--primary-dark); margin-top: 0; }
-h1 { font-size: 28px; margin-bottom: 18px; }
+h1, h2, h3 {
+  font-family: 'Montserrat', 'Inter', sans-serif;
+  color: var(--primary-dark);
+  margin-top: 0;
+  letter-spacing: -0.3px;
+}
+h1 { font-size: 28px; font-weight: 800; margin-bottom: 18px; }
+h2 { font-size: 22px; font-weight: 700; }
+h3 { font-size: 17px; font-weight: 700; }
 
 /* Карточки */
 .card {
@@ -95,6 +115,7 @@ h1 { font-size: 28px; margin-bottom: 18px; }
 
 /* Кнопки */
 button, .btn {
+  font-family: 'Inter', sans-serif;
   background: var(--primary);
   color: #fff;
   border: none;
@@ -102,7 +123,8 @@ button, .btn {
   border-radius: 10px;
   cursor: pointer;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
+  letter-spacing: 0.1px;
   transition: background 0.2s, transform 0.1s;
 }
 button:hover { background: var(--primary-dark); transform: translateY(-1px); }
@@ -114,12 +136,14 @@ button:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
 
 /* Поля ввода */
 input, select {
+  font-family: 'Inter', sans-serif;
   padding: 10px 12px;
   border: 1px solid var(--border);
   border-radius: 10px;
   font-size: 14px;
   outline: none;
   background: #fff;
+  color: var(--text);
 }
 input:focus, select:focus {
   border-color: var(--primary);
@@ -128,8 +152,15 @@ input:focus, select:focus {
 
 /* Таблицы */
 table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; }
-th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; }
-th { background: var(--primary); color: #fff; font-weight: 700; }
+th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; font-size: 14px; }
+th {
+  font-family: 'Montserrat', sans-serif;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.2px;
+}
 tr:hover td { background: var(--primary-soft); }
 
 /* Бейджи */
@@ -139,6 +170,7 @@ tr:hover td { background: var(--primary-soft); }
   border-radius: 999px;
   font-size: 12px;
   font-weight: 700;
+  font-family: 'Inter', sans-serif;
   background: var(--primary-soft);
   color: var(--primary-dark);
 }
@@ -156,6 +188,7 @@ tr:hover td { background: var(--primary-soft); }
   border-radius: 12px;
   margin-bottom: 14px;
   font-weight: 600;
+  font-size: 14px;
 }
 .success {
   background: var(--primary-soft);
@@ -165,6 +198,7 @@ tr:hover td { background: var(--primary-soft); }
   border-radius: 12px;
   margin-bottom: 14px;
   font-weight: 600;
+  font-size: 14px;
 }
 
 /* Пагинация */
@@ -175,7 +209,11 @@ tr:hover td { background: var(--primary-soft); }
   justify-content: center;
   margin: 22px 0;
 }
-.pager span { font-weight: 700; color: var(--primary-dark); }
+.pager span {
+  font-weight: 700;
+  color: var(--primary-dark);
+  font-size: 14px;
+}
 
 /* Логин */
 .auth-card {
@@ -183,17 +221,25 @@ tr:hover td { background: var(--primary-soft); }
   margin: 50px auto;
   padding: 30px;
 }
-.auth-card label { display: block; font-weight: 700; margin-bottom: 6px; color: var(--primary-dark); }
+.auth-card h1 { font-size: 26px; margin-bottom: 6px; }
+.auth-card label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--primary-dark);
+  font-size: 14px;
+}
 
 /* Футер */
 .footer {
+  font-family: 'Montserrat', sans-serif;
   background: linear-gradient(135deg, var(--primary-dark), var(--primary));
   color: #fff;
   text-align: center;
   padding: 14px;
   font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.4px;
 }
 
 /* Сетка номеров */
@@ -215,8 +261,14 @@ tr:hover td { background: var(--primary-soft); }
   display: block;
 }
 .room-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
-.room-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-.room-price { font-size: 22px; font-weight: 800; color: var(--primary-dark); margin: 10px 0 6px; }
+.room-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
+.room-price {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin: 10px 0 6px;
+}
 .muted { color: var(--muted); font-size: 13px; }
 
 /* Модальное окно бронирования по центру */
@@ -272,6 +324,14 @@ tr:hover td { background: var(--primary-soft); }
   margin-top: 14px;
 }
 .price-row { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 14px; }
-.price-total { font-size: 18px; font-weight: 800; color: var(--primary-dark); border-top: 1px solid var(--border); padding-top: 8px; margin-top: 8px; }
+.price-total {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--primary-dark);
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+  margin-top: 8px;
+}
 .modal-actions { display: flex; gap: 10px; margin-top: 16px; }
 .modal-actions button { flex: 1; }
