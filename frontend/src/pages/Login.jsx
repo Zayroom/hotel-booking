@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react'
+import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { api } from '../api.js'
 
@@ -27,23 +27,21 @@ export default function Login() {
   }
 
   return (
-    <div className="card" style={{ maxWidth: 420, margin: '40px auto' }}>
-      <h1>Вход в систему гостиницы</h1>
+    <div className="card auth-card">
+      <h1>Вход в систему</h1>
       {error && <div className="error">{error}</div>}
       <form onSubmit={submit}>
-        <div style={{ marginBottom: 12 }}>
-          <label>Email<br />
-            <input value={email} onChange={(e) => setEmail(e.target.value)} style={{ width: '100%' }} required />
-          </label>
+        <div style={{ marginBottom: 14 }}>
+          <label>Email</label>
+          <input value={email} onChange={(e) => setEmail(e.target.value)} style={{ width: '100%' }} required />
         </div>
-        <div style={{ marginBottom: 12 }}>
-          <label>Пароль<br />
-            <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} style={{ width: '100%' }} required />
-          </label>
+        <div style={{ marginBottom: 18 }}>
+          <label>Пароль</label>
+          <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} style={{ width: '100%' }} required />
         </div>
-        <button type="submit">Войти</button>
+        <button type="submit" style={{ width: '100%' }}>Войти</button>
       </form>
-      <p style={{ fontSize: 12, color: '#555' }}>
+      <p className="muted" style={{ marginTop: 16 }}>
         Тестовые аккаунты:<br />
         admin@hotel.local / admin123<br />
         user@hotel.local / user123

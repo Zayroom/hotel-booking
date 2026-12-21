@@ -1,4 +1,4 @@
-﻿import React from 'react'
+import React from 'react'
 import { Routes, Route, Navigate, Link, useNavigate } from 'react-router-dom'
 import Login from './pages/Login.jsx'
 import Rooms from './pages/Rooms.jsx'
@@ -30,16 +30,16 @@ export default function App() {
   return (
     <div className="app">
       <header className="navbar">
-        <div>
-          <strong>Гостиница</strong>
+        <div className="brand">🌿 Гостиница «Зелёный лес»</div>
+        <nav>
           {token && (
-            <span style={{ marginLeft: 20 }}>
+            <>
               <Link to="/rooms">Номера</Link>
               <Link to="/bookings">Брони</Link>
               {role === 'admin' && <Link to="/report">Отчёт (11 дней)</Link>}
-            </span>
+            </>
           )}
-        </div>
+        </nav>
         <div>
           {token ? (
             <>
@@ -47,7 +47,7 @@ export default function App() {
               <button onClick={logout}>Выйти</button>
             </>
           ) : (
-            <Link to="/login">Вход</Link>
+            <Link to="/login" style={{ color: '#fff' }}>Вход</Link>
           )}
         </div>
       </header>
@@ -63,7 +63,7 @@ export default function App() {
         </Routes>
       </main>
 
-      <footer className="footer">Зачётка: 11</footer>
+      <footer className="footer">Зачётка: 0011</footer>
     </div>
   )
 }

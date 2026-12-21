@@ -1,90 +1,195 @@
-﻿:root {
+:root {
   --primary: #2e7d32;
   --primary-light: #66bb6a;
   --primary-dark: #1b5e20;
+  --primary-soft: #e8f5e9;
   --bg: #f1f8e9;
   --card: #ffffff;
   --text: #1b1b1b;
+  --muted: #5f6b5f;
   --danger: #c62828;
+  --warning: #ef6c00;
   --border: #c8e6c9;
+  --radius: 14px;
 }
 
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-  background: var(--bg);
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  background: linear-gradient(180deg, #f1f8e9 0%, #e8f5e9 100%);
   color: var(--text);
+  min-height: 100vh;
 }
 
 .app { min-height: 100vh; display: flex; flex-direction: column; }
 
+/* Шапка */
 .navbar {
-  background: var(--primary-dark);
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
   color: #fff;
-  padding: 12px 24px;
+  padding: 14px 28px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  box-shadow: 0 4px 16px rgba(27, 94, 32, 0.25);
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
-.navbar a { color: #fff; text-decoration: none; margin-right: 16px; font-weight: 500; }
-.navbar a:hover { text-decoration: underline; }
 
-.main { flex: 1; max-width: 1100px; width: 100%; margin: 24px auto; padding: 0 16px; }
+.navbar .brand {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
 
-.footer {
-  background: var(--primary-dark);
+.navbar nav a {
   color: #fff;
-  text-align: center;
-  padding: 12px;
-  font-size: 14px;
+  text-decoration: none;
+  margin-right: 18px;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+.navbar nav a:hover { background: rgba(255, 255, 255, 0.15); }
+
+/* Основной контейнер */
+.main {
+  flex: 1;
+  max-width: 1180px;
+  width: 100%;
+  margin: 28px auto;
+  padding: 0 20px;
 }
 
+/* Карточки */
 .card {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 20px;
-  margin-bottom: 16px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 18px;
+  box-shadow: 0 6px 20px rgba(46, 125, 50, 0.08);
+  transition: transform 0.15s, box-shadow 0.15s;
 }
+.card:hover { box-shadow: 0 10px 26px rgba(46, 125, 50, 0.14); }
 
-h1, h2 { color: var(--primary-dark); }
+h1, h2, h3 { color: var(--primary-dark); margin-top: 0; }
+h1 { font-size: 26px; margin-bottom: 18px; }
 
+/* Кнопки */
 button, .btn {
   background: var(--primary);
   color: #fff;
   border: none;
-  padding: 8px 14px;
-  border-radius: 6px;
+  padding: 10px 16px;
+  border-radius: 10px;
   cursor: pointer;
   font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.1s;
 }
-button:hover { background: var(--primary-dark); }
-button:disabled { opacity: 0.6; cursor: not-allowed; }
+button:hover { background: var(--primary-dark); transform: translateY(-1px); }
+button:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
 .btn-danger { background: var(--danger); }
 .btn-danger:hover { background: #8e0000; }
+.btn-secondary { background: #90a4ae; }
+.btn-secondary:hover { background: #607d8b; }
 
+/* Поля ввода */
 input, select {
-  padding: 8px 10px;
+  padding: 9px 12px;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 10px;
   margin-right: 8px;
   font-size: 14px;
+  outline: none;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+input:focus, select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(102, 187, 106, 0.25);
 }
 
-table { width: 100%; border-collapse: collapse; }
-th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: left; }
-th { background: var(--primary-light); color: #fff; }
+/* Таблицы */
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; }
+th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; }
+th { background: var(--primary); color: #fff; font-weight: 600; }
+tr:hover td { background: var(--primary-soft); }
 
+/* Статусы и бейджи */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+.badge-new { background: #fff3e0; color: #e65100; }
+.badge-confirmed { background: #e3f2fd; color: #1565c0; }
+.badge-paid { background: #e8f5e9; color: #2e7d32; }
+.badge-cancelled { background: #ffebee; color: #c62828; }
+
+/* Ошибки и уведомления */
 .error {
   background: #ffebee;
   color: var(--danger);
   border: 1px solid #ef9a9a;
-  padding: 10px;
-  border-radius: 6px;
-  margin-bottom: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  font-weight: 500;
+}
+.success {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  border: 1px solid var(--primary-light);
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin-bottom: 14px;
 }
 
-.pager { display: flex; gap: 10px; align-items: center; margin-top: 16px; }
-.badge { background: var(--primary-light); color: #fff; padding: 2px 8px; border-radius: 12px; font-size: 12px; }
+/* Пагинация */
+.pager {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  margin: 20px 0;
+}
+.pager span { font-weight: 600; color: var(--primary-dark); }
+
+/* Формы логина */
+.auth-card {
+  max-width: 420px;
+  margin: 50px auto;
+  padding: 28px;
+}
+.auth-card label { display: block; font-weight: 600; margin-bottom: 6px; color: var(--primary-dark); }
+
+/* Футер */
+.footer {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  color: #fff;
+  text-align: center;
+  padding: 14px;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+}
+
+/* Сетка карточек номеров */
+.rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+.room-price { font-size: 22px; font-weight: 700; color: var(--primary-dark); }
+.muted { color: var(--muted); font-size: 13px; }
