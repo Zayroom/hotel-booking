@@ -28,7 +28,8 @@ export default function Login() {
 
   return (
     <div className="card auth-card">
-      <h1>Вход в систему</h1>
+      <h1 style={{ marginBottom: 6 }}>Urus Hotel</h1>
+      <p className="muted" style={{ marginTop: 0, marginBottom: 20 }}>Личный кабинет гостя и администратора</p>
       {error && <div className="error">{error}</div>}
       <form onSubmit={submit}>
         <div style={{ marginBottom: 14 }}>

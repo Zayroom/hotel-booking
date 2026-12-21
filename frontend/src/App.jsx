@@ -30,7 +30,10 @@ export default function App() {
   return (
     <div className="app">
       <header className="navbar">
-        <div className="brand">🌿 Гостиница «Зелёный лес»</div>
+        <div className="brand">
+          <span className="brand-logo">U</span>
+          Urus Hotel
+        </div>
         <nav>
           {token && (
             <>
@@ -40,14 +43,14 @@ export default function App() {
             </>
           )}
         </nav>
-        <div>
+        <div className="nav-right">
           {token ? (
             <>
-              <span className="badge" style={{ marginRight: 10 }}>{role}</span>
+              <span className="badge" style={{ marginRight: 6 }}>{role}</span>
               <button onClick={logout}>Выйти</button>
             </>
           ) : (
-            <Link to="/login" style={{ color: '#fff' }}>Вход</Link>
+            <Link to="/login" style={{ color: '#fff', fontWeight: 600 }}>Вход</Link>
           )}
         </div>
       </header>
