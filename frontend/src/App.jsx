@@ -1,0 +1,69 @@
+﻿import React from 'react'
+import { Routes, Route, Navigate, Link, useNavigate } from 'react-router-dom'
+import Login from './pages/Login.jsx'
+import Rooms from './pages/Rooms.jsx'
+import Bookings from './pages/Bookings.jsx'
+import BookingCard from './pages/BookingCard.jsx'
+import Report from './pages/Report.jsx'
+
+function RequireAuth({ children }) {
+  const token = localStorage.getItem('token')
+  return token ? children : <Navigate to="/login" replace />
+}
+
+function RequireAdmin({ children }) {
+  const role = localStorage.getItem('role')
+  return role === 'admin' ? children : <Navigate to="/bookings" replace />
+}
+
+export default function App() {
+  const navigate = useNavigate()
+  const token = localStorage.getItem('token')
+  const role = localStorage.getItem('role')
+
+  const logout = () => {
+    localStorage.removeItem('token')
+    localStorage.removeItem('role')
+    navigate('/login')
+  }
+
+  return (
+    <div className="app">
+      <header className="navbar">
+        <div>
+          <strong>Гостиница</strong>
+          {token && (
+            <span style={{ marginLeft: 20 }}>
+              <Link to="/rooms">Номера</Link>
+              <Link to="/bookings">Брони</Link>
+              {role === 'admin' && <Link to="/report">Отчёт (11 дней)</Link>}
+            </span>
+          )}
+        </div>
+        <div>
+          {token ? (
+            <>
+              <span className="badge" style={{ marginRight: 10 }}>{role}</span>
+              <button onClick={logout}>Выйти</button>
+            </>
+          ) : (
+            <Link to="/login">Вход</Link>
+          )}
+        </div>
+      </header>
+
+      <main className="main">
+        <Routes>
+          <Route path="/login" element={<Login />} />
+          <Route path="/rooms" element={<RequireAuth><Rooms /></RequireAuth>} />
+          <Route path="/bookings" element={<RequireAuth><Bookings /></RequireAuth>} />
+          <Route path="/bookings/:id" element={<RequireAuth><BookingCard /></RequireAuth>} />
+          <Route path="/report" element={<RequireAdmin><Report /></RequireAdmin>} />
+          <Route path="*" element={<Navigate to={token ? '/rooms' : '/login'} replace />} />
+        </Routes>
+      </main>
+
+      <footer className="footer">Зачётка: 11</footer>
+    </div>
+  )
+}
