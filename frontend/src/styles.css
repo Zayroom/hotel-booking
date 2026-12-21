@@ -15,9 +15,7 @@
 
 * { box-sizing: border-box; }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
@@ -55,34 +53,120 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
+  color: #f2c94c;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 
 .brand-logo {
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: rgba(255,255,255,0.18);
+  background: rgba(0, 0, 0, 0.22);
+  border: 1.5px solid rgba(242, 201, 76, 0.65);
+  color: #f2c94c;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-family: 'Montserrat', sans-serif;
   font-size: 18px;
   font-weight: 800;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+/* =========================================================
+   3 верхние кнопки — отельный хэнгер «Do Not Disturb»
+   (тёмная табличка, срезанный верхний правый угол, линия снизу)
+   ========================================================= */
+.navbar nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
 
 .navbar nav a {
-  color: #fff;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 20px 11px 14px;
+  background: linear-gradient(155deg, #353b37 0%, #212623 100%);
+  color: #ece7db;
+  font-family: 'Montserrat', 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
   text-decoration: none;
-  margin-right: 14px;
-  font-weight: 600;
-  font-size: 14px;
-  padding: 7px 12px;
-  border-radius: 10px;
-  transition: background 0.2s;
+  white-space: nowrap;
+  border-radius: 3px 0 3px 3px;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  filter:
+    drop-shadow(0 0 0.7px rgba(236, 231, 219, 0.75))
+    drop-shadow(0 3px 7px rgba(0, 0, 0, 0.35));
+  transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
 }
-.navbar nav a:hover { background: rgba(255, 255, 255, 0.16); }
 
-.nav-right { display: flex; align-items: center; gap: 10px; }
+/* Тонкая линия под надписью, как на табличке */
+.navbar nav a::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 18px;
+  bottom: 6px;
+  height: 1px;
+  background: rgba(236, 231, 219, 0.65);
+}
+
+.navbar nav a:hover {
+  background: linear-gradient(155deg, #454d48 0%, #2b322e 100%);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* =========================================================
+   Профиль + Выйти в одной рамке (как бейдж админа, но прямее)
+   ========================================================= */
+.nav-right {
+  display: flex;
+  align-items: center;
+}
+
+.profile-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--primary-soft);
+  border: 1.5px solid #ffffff;
+  border-radius: 4px;
+  padding: 3px 4px 3px 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+}
+
+.profile-role {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--primary-dark);
+}
+
+.profile-logout {
+  background: var(--primary-dark);
+  color: #fff;
+  border: none;
+  border-radius: 2px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  margin: 0;
+  transform: none !important;
+}
+
+.profile-logout:hover {
+  background: #0d3b24;
+  transform: none !important;
+}
 
 /* Основной контейнер */
 .main {
@@ -113,7 +197,7 @@ h3 { font-size: 17px; font-weight: 700; }
   box-shadow: var(--shadow);
 }
 
-/* Кнопки */
+/* Кнопки (без старой картонки) */
 button, .btn {
   font-family: 'Inter', sans-serif;
   background: var(--primary);
@@ -163,7 +247,7 @@ th {
 }
 tr:hover td { background: var(--primary-soft); }
 
-/* Бейджи */
+/* Бейджи статусов */
 .badge {
   display: inline-block;
   padding: 3px 10px;
@@ -335,3 +419,182 @@ tr:hover td { background: var(--primary-soft); }
 }
 .modal-actions { display: flex; gap: 10px; margin-top: 16px; }
 .modal-actions button { flex: 1; }
+/* =========================================================
+   Отельный звоночек + чат поддержки
+   ========================================================= */
+.bell-fab {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 950;
+  width: 82px;
+  height: 82px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.35));
+  transition: transform 0.2s ease;
+}
+.bell-fab:hover {
+  background: transparent;
+  transform: scale(1.06);
+}
+.bell-svg {
+  width: 82px;
+  height: 76px;
+  display: block;
+  pointer-events: none;
+}
+
+.bell-fab-ringing .bell-svg {
+  animation: bellRing 0.6s ease;
+}
+@keyframes bellRing {
+  0% { transform: rotate(0deg) scale(1); }
+  20% { transform: rotate(-12deg) scale(1.04); }
+  40% { transform: rotate(10deg) scale(1.04); }
+  60% { transform: rotate(-7deg) scale(1.02); }
+  80% { transform: rotate(4deg) scale(1.01); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+.bell-badge {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #c62828;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+}
+
+/* Окно чата */
+.support-window {
+  position: fixed;
+  right: 24px;
+  bottom: 118px;
+  z-index: 960;
+  width: 360px;
+  max-width: calc(100vw - 32px);
+  height: 480px;
+  max-height: calc(100vh - 140px);
+  background: #ffffff;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  box-shadow: 0 22px 55px rgba(10, 30, 18, 0.35);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-top: 5px solid #d4af37;
+}
+
+.support-header {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  color: #fff;
+  padding: 12px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.support-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+}
+.support-subtitle {
+  font-size: 11px;
+  opacity: 0.85;
+}
+.support-close {
+  background: rgba(255,255,255,0.18);
+  color: #fff;
+  padding: 4px 9px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin: 0;
+}
+.support-close:hover { background: rgba(255,255,255,0.3); }
+
+.support-messages {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+  background: #f6fbf8;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.support-msg {
+  max-width: 85%;
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.support-msg-bot {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+}
+.support-msg-user {
+  background: var(--primary);
+  color: #fff;
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+
+.support-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 10px;
+  background: #ffffff;
+  border-top: 1px solid var(--border);
+}
+.support-quick button {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 9px;
+  border-radius: 999px;
+  margin: 0;
+  transform: none;
+}
+.support-quick button:hover {
+  background: #d6efe0;
+  transform: none;
+}
+
+.support-form {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  background: #ffffff;
+  border-top: 1px solid var(--border);
+}
+.support-form input {
+  flex: 1;
+  margin: 0;
+  padding: 9px 11px;
+  font-size: 13px;
+}
+.support-form button {
+  margin: 0;
+  padding: 9px 14px;
+  border-radius: 10px;
+}
