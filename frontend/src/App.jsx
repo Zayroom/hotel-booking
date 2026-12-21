@@ -63,7 +63,7 @@ export default function App() {
         </Routes>
       </main>
 
-      <footer className="footer">Зачётка: 0011</footer>
+      <footer className="footer">Зачётка: 4211</footer>
     </div>
   )
 }
