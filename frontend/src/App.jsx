@@ -5,6 +5,7 @@ import Rooms from './pages/Rooms.jsx'
 import Bookings from './pages/Bookings.jsx'
 import BookingCard from './pages/BookingCard.jsx'
 import Report from './pages/Report.jsx'
+import SupportBell from './components/SupportBell.jsx'
 
 function RequireAuth({ children }) {
   const token = localStorage.getItem('token')
@@ -34,6 +35,7 @@ export default function App() {
           <span className="brand-logo">U</span>
           Urus Hotel
         </div>
+
         <nav>
           {token && (
             <>
@@ -43,12 +45,13 @@ export default function App() {
             </>
           )}
         </nav>
+
         <div className="nav-right">
           {token ? (
-            <>
-              <span className="badge" style={{ marginRight: 6 }}>{role}</span>
-              <button onClick={logout}>Выйти</button>
-            </>
+            <div className="profile-box">
+              <span className="profile-role">{role}</span>
+              <button className="profile-logout" onClick={logout}>Выйти</button>
+            </div>
           ) : (
             <Link to="/login" style={{ color: '#fff', fontWeight: 600 }}>Вход</Link>
           )}
@@ -65,6 +68,8 @@ export default function App() {
           <Route path="*" element={<Navigate to={token ? '/rooms' : '/login'} replace />} />
         </Routes>
       </main>
+
+      <SupportBell />
 
       <footer className="footer">Зачётка: 4211</footer>
     </div>
